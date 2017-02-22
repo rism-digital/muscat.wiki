@@ -1,0 +1,111 @@
+=Accessing the SRU-Service=
+
+The service is openly accessible under the following general URL:
+
+'''http://beta.rism.info/sru'''
+
+You can add an additional database descriptor to access the special databases. Defaut database is sources, see below.
+
+*The service is provided openly as long as the usage is fair.
+*Abuses of the service will result in restriction of usage.
+*Please mail to [mailto:muscat@rism.info] if you plan to access the SRU interface regularly as part of your search interface.
+
+The server is tested against http://alcme.oclc.org/srw/SRUServerTester.html .
+
+= SRU interface standards=
+
+* The RISM SRU service supports the  SRU protocol: [http://www.loc.gov/standards/sru/sru-1-1.html  Version 1.1] 
+* Supported retrieval language is at least [http://www.loc.gov/standards/sru/cql/index.html  CQL: Version 1.1, Level 1]
+
+
+= SRU functions =
+
+SRU incorporates the basic functions:
+
+* Explain: Self-description in XML standard format, including information about:
+** Database
+** Indices
+** Data formats
+
+*Search / Retrieve: Search query
+**Retrieval language: CQL (Common / Contextual Query Language)
+**Boolean operators (and, or, not) are supported
+
+*Scan is only supported with restrictions.
+
+* RISM SRU is implemented as a REST service. Therefore the basic functions as described above are accessible as REST resources.
+** [http://beta.rism.info/sru?operation=explain explain function]
+** [http://beta.rism.info/sru?query=+dc.creator+%3D+Bach&operation=searchRetrieve  search function]
+
+
+== Mandatory and additional parameters of the SRU functions (resources) ==
+
+*The SRU standard defines mandatory and additional parameters for the search and explain operation which has to be supported by a REST resource 
+*Explain
+** mandatory
+*** operation&nbsp;&nbsp;=&nbsp;&nbsp;explain
+** example '''http://beta.rism.info/sru/sources?operation=explain'''
+
+* Search
+** mandatory
+*** query&nbsp;&nbsp;=&nbsp;&nbsp;CQL Query 
+*** operation&nbsp;&nbsp;=&nbsp;&nbsp;searchRetrieve
+**additional
+***recordSchema&nbsp;&nbsp;=&nbsp;&nbsp;see explain operation
+***maximumRecords&nbsp;&nbsp;=&nbsp;&nbsp;[0 - 100] If omitted 10 is default
+***startRecord&nbsp;&nbsp;=&nbsp;&nbsp;[positive integer value] If omitted 1 is default
+***recordPacking&nbsp;&nbsp;=&nbsp;&nbsp;only XML at the moment
+** example '''http://beta.rism.info/sru/sources?query=+dc.creator+%3D+Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1'''
+
+
+= Examples =
+
+TEXT WILL FOLLOW SOON
+
+= Databases =
+At the moment the following databases are supported:
+* Sources [default DB]
+* People
+* Institutions
+* Catalogues
+
+For example to search in the people database for "Bach": http://beta.rism.info/sru/people?query=name=Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1
+
+One of the biggest adavantages of SRU compared to a native Search engine interface is standardization. The CQL query language is a world wide standard while the API of a Search Server is propietary. On the other hand, the currently available Search Servers are widely used and one could argue they create a de-facto standard. At the moment Muscat is using the SOLR Search server. 
+
+If the database specification is omitted in the request, the defaultdb is used
+
+
+=Available search fields SRU=
+* The range of search fields is mostly according to: http://www.loc.gov/standards/sru/resources/bath-profile.html
+* More detailed information about the available search fields can be found via the SRU explain operations (see above)
+
+= Supported CQL relations and how to use them=
+*More information is available via the [http://beta.rism.info/sru/explain?operation=explain SRU explain operation]. 
+* Comparison relations such as < or <= or > or >= > are only useful for special indices with numeric values such as dc.date for the published date. If such relations are used in the context of non-numeric indices the default relation = is used
+* How to use the CQL relations
+** For simple term searches use the&nbsp;&nbsp;=&nbsp;&nbsp;relation. 
+** Multiple terms within a subclause in combination with a&nbsp;&nbsp;=&nbsp;&nbsp;relation will be implicitly combined with the boolean AND operator.
+** To express the combination of terms in subclause with the AND operator, the ALL relation should be used.
+** Exact phrase searches will be defined by using the EXACT relation. Double quotes in terms are not necessary and will be filtered out by the parser.
+** To combine the search terms of a subclause with the logical OR operator use the ANY relation for a subclause. 
+** Subclauses of a complete query can be combined with the boolean operators AND / OR or NOT. 
+* the [http://sru.swissbib.ch/sru/form interactive form] is thought as a guide for the use of the supported CQL queries
+
+=Record schemas=
+Supported are
+* marc (=Marcxml)
+* dc = Dublin Core
+* mods = Mods 3.6
+
+see also explain operation.
+
+=Further requirements=
+* You can use directly the [https://github.com/rism-ch/muscat/issues?state=open github issues list] of the repository for notification
+
+
+=References=
+* http://www.swissbib.org/wiki/index.php?title=SRU
+* http://alcme.oclc.org/srw/SRUServerTester.html
+* https://www.loc.gov/standards/sru/index.html
+* https://github.com/jrochkind/cql-ruby
