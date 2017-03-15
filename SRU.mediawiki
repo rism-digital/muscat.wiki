@@ -97,6 +97,7 @@ Supported are
 * marc (=Marcxml)
 * dc = Dublin Core
 * mods = Mods 3.6
+* html (with CSV export)
 
 see also explain operation.
 
