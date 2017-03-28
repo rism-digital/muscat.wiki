@@ -59,6 +59,21 @@ SRU incorporates the basic functions:
 
 
 = Examples =
+Sources: Search for id
+http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=id=1001009855&maximumRecords=2
+
+Sources: Search for all Mozart-records created after 2017-01-01
+http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=creator=%22Mozart,%20Wolfgang%20Amadeus%22%20AND%20created%3E2017-01-01&maximumRecords=2
+
+People: Search for all woman composers in Frankfurt
+
+Catalogue: search for all literatur by Eitner
+
+Institution: search for siglum 'D-M*'
+
+
+
+
 
 TEXT WILL FOLLOW SOON
 
