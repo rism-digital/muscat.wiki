@@ -63,7 +63,7 @@ Sources: Search for id
 http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=id=1001009855&maximumRecords=2
 
 Sources: All records by composer Heinichen in D-Dl in html-format
-http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=bath.possessingInstitution=D-Dl%20AND%20creator=Heinichen*&maximumRecords=2&recordSchema=html
+http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=bath.possessingInstitution=D-Dl%20AND%20creator=Heinichen*&maximumRecords=20&recordSchema=html
 
 Sources: Search for all Mozart-records created after 2017-01-01
 http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=creator=%22Mozart,%20Wolfgang%20Amadeus%22%20AND%20created%3E2017-01-01&maximumRecords=2
