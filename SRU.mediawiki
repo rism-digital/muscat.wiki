@@ -122,6 +122,11 @@ see also explain operation.
 =Further requirements=
 * You can use directly the [https://github.com/rism-ch/muscat/issues?state=open github issues list] of the repository for notification
 
+=Users=
+The SRU-interface is an integrated service of many digitalization projects, e.g.
+* Staatsbibliothek zu Berlin
+* Digitale Sammlungen der Bibliotheca Mozartiana[http://digibib.mozarteum.at/]
+* Staats- und Universitaetsbibliothek Hamburg Carl von Ossietzky
 
 =References=
 * http://www.swissbib.org/wiki/index.php?title=SRU
