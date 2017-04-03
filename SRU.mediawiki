@@ -125,7 +125,7 @@ see also explain operation.
 =Users=
 The SRU-interface is an integrated service of many digitalization projects, e.g.
 * Staatsbibliothek zu Berlin
-* Digitale Sammlungen der Bibliotheca Mozartiana[http://digibib.mozarteum.at/]
+* Digitale Sammlungen der Bibliotheca Mozartiana [http://digibib.mozarteum.at/]
 * Staats- und Universitaetsbibliothek Hamburg Carl von Ossietzky
 
 =References=
