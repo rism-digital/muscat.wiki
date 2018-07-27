@@ -1,6 +1,8 @@
 ## Configuration
 ### Editor Form
 ### I18n
+### Marc21
+### Guidelines
 
 ## Client
 ### UI
@@ -11,6 +13,7 @@
 ## Server
 ### ActiveAdmin
 #### Partials
+### Relations
 ### Validation
 
 ## Indexing
