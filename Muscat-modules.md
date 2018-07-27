@@ -4,12 +4,18 @@
 
 ## Client
 ### UI
+#### Dashboard
+#### Statistics
 ### JS Editor
 
 ## Server
+### ActiveAdmin
+#### Partials
 ### Validation
 
 ## Indexing
+### Solr configuration
 ## Testing
 ## Interfaces
+### SRU
 
