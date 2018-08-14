@@ -10,3 +10,13 @@ Test case 2: The user has no right to create a record for a special libray.
 There is a specific validate action with marc_controller_action. This can be called by an action link or in a before save action.
 Result is a json with validation errors.
 These should be shown in a message box.
+
+## Todo
+- [ ] marc_controller_action: marc_edit_validate
+- [ ] marc_editor.js: marc_validate
+- [ ] link to marc_action on edit page
+- [ ] div container for marc_validator.errors
+- [ ] show success of marc validator (green box)
+- [ ] validator for user ability to create record for his workgroup 
+- [ ] cleanup of code
+
