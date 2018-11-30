@@ -1,8 +1,9 @@
 =Accessing the SRU-Service=
+<em>Imporant information: Please change existent requests to HTTPS (2018/11)</em>
+ 
+This service is openly accessible under the following general URL:
 
-The service is openly accessible under the following general URL:
-
-'''http://muscat.rism.info/sru'''
+'''https://muscat.rism.info/sru'''
 
 You can add an additional database descriptor to access the special databases. Defaut database is sources, see below.
 
@@ -34,8 +35,8 @@ SRU incorporates the basic functions:
 *Scan is only supported with restrictions.
 
 * RISM SRU is implemented as a REST service. Therefore the basic functions as described above are accessible as REST resources.
-** [http://muscat.rism.info/sru?operation=explain explain function]
-** [http://muscat.rism.info/sru?query=+dc.creator+%3D+Bach&operation=searchRetrieve  search function]
+** [https://muscat.rism.info/sru?operation=explain explain function]
+** [https://muscat.rism.info/sru?query=+dc.creator+%3D+Bach&operation=searchRetrieve  search function]
 
 
 == Mandatory and additional parameters of the SRU functions (resources) ==
@@ -44,7 +45,7 @@ SRU incorporates the basic functions:
 *Explain
 ** mandatory
 *** operation&nbsp;&nbsp;=&nbsp;&nbsp;explain
-** example '''http://muscat.rism.info/sru/sources?operation=explain'''
+** example '''https://muscat.rism.info/sru/sources?operation=explain'''
 
 * Search
 ** mandatory
@@ -55,27 +56,27 @@ SRU incorporates the basic functions:
 ***maximumRecords&nbsp;&nbsp;=&nbsp;&nbsp;[0 - 100] If omitted 10 is default
 ***startRecord&nbsp;&nbsp;=&nbsp;&nbsp;[positive integer value] If omitted 1 is default
 ***recordPacking&nbsp;&nbsp;=&nbsp;&nbsp;only XML at the moment
-** example '''http://muscat.rism.info/sru/sources?query=+dc.creator+%3D+Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1'''
+** example '''https://muscat.rism.info/sru/sources?query=+dc.creator+%3D+Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1'''
 
 
 = Examples =
 Sources: Search for id
-http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=id=1001009855&maximumRecords=2
+https://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=id=1001009855&maximumRecords=2
 
 Sources: All records by composer Heinichen in D-Dl in html-format
-http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=bath.possessingInstitution=D-Dl%20AND%20creator=Heinichen*&maximumRecords=20&recordSchema=html
+https://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=bath.possessingInstitution=D-Dl%20AND%20creator=Heinichen*&maximumRecords=20&recordSchema=html
 
 Sources: Search for all Mozart-records created after 2017-01-01
-http://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=creator=%22Mozart,%20Wolfgang%20Amadeus%22%20AND%20created%3E2017-01-01&maximumRecords=2
+https://muscat.rism.info/sru/sources?operation=searchRetrieve&version=1.1&query=creator=%22Mozart,%20Wolfgang%20Amadeus%22%20AND%20created%3E2017-01-01&maximumRecords=2
 
 People: Search combination of all woman pianists with fulltext Bach
-http://muscat.rism.info/sru/people?operation=searchRetrieve&version=1.1&query=gender=female%20AND%20profession=pianist%20%20AND%20bach&maximumRecords=2
+https://muscat.rism.info/sru/people?operation=searchRetrieve&version=1.1&query=gender=female%20AND%20profession=pianist%20%20AND%20bach&maximumRecords=2
 
 Catalogue: search for all literature by Eitner
-http://muscat.rism.info/sru/catalogues?operation=searchRetrieve&version=1.1&query=author=Eitner&maximumRecords=20&startRecord=5
+https://muscat.rism.info/sru/catalogues?operation=searchRetrieve&version=1.1&query=author=Eitner&maximumRecords=20&startRecord=5
 
 Institution: search for siglum F-Pn
-http://muscat.rism.info/sru/institutions?operation=searchRetrieve&version=1.1&query=librarySiglum=F-Pn&maximumRecords=20
+https://muscat.rism.info/sru/institutions?operation=searchRetrieve&version=1.1&query=librarySiglum=F-Pn&maximumRecords=20
 
 
 MORE TEXT WILL FOLLOW SOON
@@ -87,7 +88,7 @@ At the moment the following databases are supported:
 * Institutions
 * Catalogues
 
-For example to search in the people database for "Bach": http://muscat.rism.info/sru/people?query=name=Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1
+For example to search in the people database for "Bach": https://muscat.rism.info/sru/people?query=name=Bach&operation=searchRetrieve&recordSchema=marc&maximumRecords=10&startRecord=1
 
 One of the biggest adavantages of SRU compared to a native Search engine interface is standardization. The CQL query language is a world wide standard while the API of a Search Server is propietary. On the other hand, the currently available Search Servers are widely used and one could argue they create a de-facto standard. At the moment Muscat is using the SOLR Search server. 
 
@@ -99,7 +100,7 @@ If the database specification is omitted in the request, the defaultdb is used
 * More detailed information about the available search fields can be found via the SRU explain operations (see above)
 
 = Supported CQL relations and how to use them=
-*More information is available via the [http://beta.rism.info/sru/explain?operation=explain SRU explain operation]. 
+*More information is available via the [https://muscat.rism.info/sru/explain?operation=explain SRU explain operation]. 
 * Comparison relations such as < or <= or > or >= > are only useful for special indices with numeric values such as dc.date for the published date. If such relations are used in the context of non-numeric indices the default relation = is used
 * How to use the CQL relations
 ** For simple term searches use the&nbsp;&nbsp;=&nbsp;&nbsp;relation. 
