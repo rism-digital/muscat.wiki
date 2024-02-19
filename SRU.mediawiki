@@ -1,5 +1,5 @@
 =Accessing the SRU-Service=
-<em>Imporant information: Please change existent requests to HTTPS (2018/11)</em>
+<em>Important information: Please change existent requests to HTTPS (2018/11)</em>
  
 This service is openly accessible under the following general URL:
 
